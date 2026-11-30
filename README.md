@@ -8,26 +8,26 @@
 Implementation of *Scope Guards* (`scope_exit`, `scope_success`, `scope_fail`) and `unique_resource` as proposed in [**P0052R10**][1].
 
 - **`scope_exit`:** Executes a callable when the current scope is left
-- **`scope_success`:** Executes a callable only if the scope exits normally (no exception)
-- **`scope_fail`:** Executes a callable only if an exception is thrown during the scope
-- **`unique_resource`:** RAII wrapper that owns a resource and calls a deleter on destruction or reset
-- **`make_unique_resource_checked()`:** Helper that creates a `unique_resource` and releases it if the resource equals an invalid value
+- **`scope_success`:** Executes a callable when the scope exits without an active exception
+- **`scope_fail`:** Executes a callable when the scope exits due to an exception
+- **`unique_resource`:** RAII wrapper that owns a resource and invokes its deleter on destruction or when reset; `release()` gives up ownership without invoking the deleter
+- **`make_unique_resource_checked()`:** Helper that creates a `unique_resource` and releases ownership if the resource equals an invalid value, so the deleter is not called
 
 
 ## Compatibility
 
-This implementation conforms to [P0052][1], except:
+This implementation follows the interface of [P0052][1], with the following differences:
 
 ###### Namespace
 The namespace `sr` is used instead of `std`.
 
 ###### Filenames
-The filenames contain a `.h` extension. To enable the compatible header as specified in the document the CMake option `SCOPEGUARD_ENABLE_COMPAT_HEADER` can be used. This will generate and install an additional header named `scope` (without file extension).
+Headers use a `.h` suffix. Set the CMake option `SCOPEGUARD_ENABLE_COMPAT_HEADER=ON` to generate and install a standard-compatible header named `scope` (without an extension) that includes `scope.h`.
 
 
 ## Standardisation progress
 
-[P0052][1] has been adopted (2019-03) and is in the [*Library Fundamentals v3*][2] now.
+[P0052][1] was adopted in March 2019 and is now part of [*Library Fundamentals v3*][2].
 
 
 ## Documentation
@@ -162,5 +162,5 @@ void example() {
     SOFTWARE.
 
 
-[1]: http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2019/p0052r10.pdf
-[2]: http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2020/n4853.html
+[1]: https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2019/p0052r10.pdf
+[2]: https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2020/n4853.html
