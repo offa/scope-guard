@@ -31,7 +31,7 @@ jobs:
       image: "registry.gitlab.com/offa/docker-images/${{ matrix.compiler }}"
     name: "${{ matrix.compiler }}"
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: offa/conan-action@1132c2e396bf4af73f7196939c0d45e7359f63c8
       - name: Build
         run: script/ci_build.sh
@@ -42,7 +42,7 @@ jobs:
       image: "registry.gitlab.com/offa/docker-images/gcc:15"
     name: "conan ${{ matrix.compiler }}"
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: offa/conan-action@1132c2e396bf4af73f7196939c0d45e7359f63c8
       - name: Build
         run: script/conan_build.sh
@@ -51,7 +51,7 @@ jobs:
     name: "formatting"
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@main
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
     - uses: jidicula/clang-format-action@66d8cc15d747754041095258163a80414bbf54ba
       name: "Verify formatting"
       with:
